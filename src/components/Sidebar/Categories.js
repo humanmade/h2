@@ -1,3 +1,4 @@
+import PropTypes from 'prop-types';
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 
@@ -6,6 +7,13 @@ import { decodeEntities } from '../../util';
 import { parseResponse } from '../../wordpress-rest-api-cookie-auth';
 
 const internalLink = link => link.replace( window.H2Data.site.home, '' );
+
+const CategoryShape = PropTypes.shape( {
+	count: PropTypes.number,
+	id: PropTypes.number.isRequired,
+	link: PropTypes.string.isRequired,
+	name: PropTypes.string.isRequired,
+} );
 
 const Category = ( { byParent, category } ) => {
 	const children = byParent.get( category.id );
@@ -40,6 +48,11 @@ const Category = ( { byParent, category } ) => {
 	);
 };
 
+Category.propTypes = {
+	byParent: PropTypes.instanceOf( Map ).isRequired,
+	category: CategoryShape.isRequired,
+};
+
 const CategoryList = ( { byParent, categories } ) => (
 	<ul className={ 'my-0 border-t border-hm-beige/50 divide-y divide-hm-beige/50 pl-4' }>
 		{ categories.map( category => (
@@ -51,6 +64,11 @@ const CategoryList = ( { byParent, categories } ) => (
 		) ) }
 	</ul>
 );
+
+CategoryList.propTypes = {
+	byParent: PropTypes.instanceOf( Map ).isRequired,
+	categories: PropTypes.arrayOf( CategoryShape ).isRequired,
+};
 
 async function fetchCategories( signal ) {
 	const byId = new Map();

@@ -1,3 +1,4 @@
+import PropTypes from 'prop-types';
 import React from 'react';
 import { Link as InternalLink, matchPath } from 'react-router-dom';
 
@@ -8,7 +9,7 @@ import PostHovercard from './PostHovercard';
 const DEFAULT_STYLE = 'text-hm-vibrant-blue hover:underline';
 
 // Forwards the ref so that links can be used as the target of a Hovercard.
-export default React.forwardRef( function Link( { children, className, disablePreviews, href, preferRightPreview, ...props }, ref ) {
+const Link = React.forwardRef( function Link( { children, className, disablePreviews, href, preferRightPreview, ...props }, ref ) {
 	const root = window.H2Data.site.home;
 
 	if ( ! href.startsWith( root ) ) {
@@ -68,3 +69,13 @@ export default React.forwardRef( function Link( { children, className, disablePr
 	// No other preview, just return the link.
 	return link;
 } );
+
+Link.propTypes = {
+	children: PropTypes.node,
+	className: PropTypes.string,
+	disablePreviews: PropTypes.bool,
+	href: PropTypes.string.isRequired,
+	preferRightPreview: PropTypes.bool,
+};
+
+export default Link;

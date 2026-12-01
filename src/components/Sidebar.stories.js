@@ -13,7 +13,8 @@ export default {
 };
 
 const commonProps = {
-	widgets: [],
+	dispatch: () => {},
+	widgets: apiResponse( [] ),
 };
 
 const htmlWidget = {
@@ -36,6 +37,7 @@ export const Empty = () => (
 
 export const Basic = () => (
 	<Sidebar
+		{ ...commonProps }
 		widgets={ apiResponse( [ htmlWidget, titledWidget ] ) }
 	/>
 );

@@ -1,3 +1,4 @@
+import PropTypes from 'prop-types';
 import React, { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { connect } from 'react-redux';
 import { Link } from 'react-router-dom';
@@ -50,6 +51,12 @@ function WidgetDisclosure( { children, id, title } ) {
 	);
 }
 
+WidgetDisclosure.propTypes = {
+	children: PropTypes.node.isRequired,
+	id: PropTypes.string.isRequired,
+	title: PropTypes.string.isRequired,
+};
+
 function HtmlWidget( { html, id } ) {
 	const content = useMemo( () => {
 		const template = document.createElement( 'template' );
@@ -85,6 +92,11 @@ function HtmlWidget( { html, id } ) {
 	return content.title ? <WidgetDisclosure id={ id } title={ content.title }>{ widget }</WidgetDisclosure> : widget;
 }
 
+HtmlWidget.propTypes = {
+	html: PropTypes.string,
+	id: PropTypes.string.isRequired,
+};
+
 function RecentPostsDisclosure( { id, title, ...props } ) {
 	return (
 		<WidgetDisclosure id={ id } title={ title || 'Recent Posts' }>
@@ -92,6 +104,11 @@ function RecentPostsDisclosure( { id, title, ...props } ) {
 		</WidgetDisclosure>
 	);
 }
+
+RecentPostsDisclosure.propTypes = {
+	id: PropTypes.string.isRequired,
+	title: PropTypes.string,
+};
 
 const widgetMap = new Map( [
 	[ 'recent-posts', RecentPostsDisclosure ],
@@ -139,6 +156,15 @@ const NavLink = ( { children, className, icon, internal = true, to } ) => {
 		</li>
 	);
 };
+
+NavLink.propTypes = {
+	children: PropTypes.node.isRequired,
+	className: PropTypes.string,
+	icon: PropTypes.string,
+	internal: PropTypes.bool,
+	to: PropTypes.string.isRequired,
+};
+
 const NavButton = ( { children, onClick, section } ) => {
 	return (
 		<li>
@@ -155,6 +181,12 @@ const NavButton = ( { children, onClick, section } ) => {
 			</button>
 		</li>
 	);
+};
+
+NavButton.propTypes = {
+	children: PropTypes.node.isRequired,
+	onClick: PropTypes.func.isRequired,
+	section: PropTypes.string.isRequired,
 };
 
 export function Sidebar( props ) {
@@ -243,5 +275,16 @@ export function Sidebar( props ) {
 		</aside>
 	);
 }
+
+Sidebar.propTypes = {
+	dispatch: PropTypes.func.isRequired,
+	view: PropTypes.oneOf( Object.keys( navigation ) ),
+	widgets: PropTypes.shape( {
+		data: PropTypes.arrayOf( PropTypes.shape( {
+			id: PropTypes.string.isRequired,
+			type: PropTypes.string.isRequired,
+		} ) ),
+	} ).isRequired,
+};
 
 export default withWidgets( connect( state => ( { view: state.ui.sidebarView } ) )( Sidebar ) );

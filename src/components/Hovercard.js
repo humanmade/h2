@@ -1,3 +1,4 @@
+import PropTypes from 'prop-types';
 import React from 'react';
 import ReactDOM from 'react-dom';
 import { CSSTransition } from 'react-transition-group';
@@ -122,6 +123,17 @@ Card.defaultProps = {
 	width: 425,
 };
 
+Card.propTypes = {
+	children: PropTypes.node,
+	positions: PropTypes.shape( {
+		left: PropTypes.number,
+		top: PropTypes.number,
+		pointerOffset: PropTypes.number,
+		rightOfTarget: PropTypes.bool,
+	} ).isRequired,
+	width: PropTypes.number,
+};
+
 export default class Hovercard extends React.Component {
 	constructor( props ) {
 		super( props );
@@ -209,4 +221,11 @@ export default class Hovercard extends React.Component {
 
 Hovercard.defaultProps = {
 	width: 425,
+};
+
+Hovercard.propTypes = {
+	cardContent: PropTypes.elementType.isRequired,
+	children: PropTypes.element.isRequired,
+	preferRight: PropTypes.bool,
+	width: PropTypes.number,
 };
