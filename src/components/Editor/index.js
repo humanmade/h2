@@ -363,15 +363,19 @@ class Editor extends React.PureComponent {
 
 		// Start uploads and build placeholder array.
 		const placeholders = files.map( file => {
-			const placeholder = `<img alt="Uploading ${ file.name }…" />`;
+			const placeholder = `<!-- Uploading ${ file.name }… -->`;
 
 			this.props.onUpload( file ).then( id => {
 				const data = media.getSingle( this.props.media, id );
+
+				// Videos are embedded natively from a bare URL on its own line.
+				const isVideo = file.type.startsWith( 'video/' );
+				const replacement = isVideo
+					? data.source_url
+					: `<img alt="${ data.title.raw }" src="${ data.source_url }" />`;
+
 				this.setState( state => {
-					const content = state.content.replace(
-						placeholder,
-						`<img alt="${ data.title.raw }" src="${ data.source_url }" />`
-					);
+					const content = state.content.replace( placeholder, replacement );
 
 					const nextUploading = state.uploading.filter( item => item !== file );
 
